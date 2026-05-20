@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Orbitron", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-accent: #ffbf00;
+  --color-accent-light: #ffd633;
+  --color-accent-dark: #d9a300;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #000;
+  color: #fff;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(255, 191, 0, 0.35);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ffbf00, #d9a300);
+  border-radius: 4px;
+}
+
+.section-padding {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+
+@media (min-width: 768px) {
+  .section-padding {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #fff 0%, #ffbf00 50%, #fff 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 4s linear infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.glass-card {
+  background: rgba(10, 10, 10, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.glass-card:hover {
+  border-color: rgba(255, 191, 0, 0.25);
+}
+
+.hero-glow {
+  background: radial-gradient(
+    circle,
+    rgba(255, 191, 0, 0.12) 0%,
+    rgba(255, 191, 0, 0.04) 40%,
+    transparent 70%
+  );
+  filter: blur(40px);
+}
+
+.glow-avatar {
+  box-shadow: 0 0 40px rgba(255, 191, 0, 0.35);
+}
+
+.glow-icon {
+  box-shadow: 0 0 20px rgba(255, 191, 0, 0.25);
+}
+
+.glow-btn-primary:hover {
+  box-shadow: 0 0 30px rgba(255, 191, 0, 0.45);
+}
+
+.glow-btn-outline:hover {
+  box-shadow: 0 0 25px rgba(255, 191, 0, 0.2);
+  border-color: #ffbf00;
+}
+
+.skill-bar-glow {
+  box-shadow: 0 0 12px rgba(255, 191, 0, 0.5);
+}
+
+.input-field {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 191, 0, 0.15);
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  font-size: 0.875rem;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.input-field::placeholder {
+  color: #6b7280;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: rgba(255, 191, 0, 0.5);
+  box-shadow: 0 0 20px rgba(255, 191, 0, 0.1);
+}
+
+.nav-link.active {
+  color: #ffbf00;
+}
